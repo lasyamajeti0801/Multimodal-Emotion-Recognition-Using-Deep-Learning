@@ -1,0 +1,24 @@
+[project]
+name = "multimodal-emotion-recognition"
+version = "0.1.0"
+description = "Research-oriented Multimodal Emotion Recognition framework combining facial, speech, and text modalities with attention-based fusion."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = [".venv", "frontend", "ml/checkpoints", "datasets/raw"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501", "B008"]

@@ -1,0 +1,24 @@
+name: Feature / Research Proposal
+description: Propose a new ML capability, fusion experiment, or dashboard feature
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem & Hypothesis
+      description: What limitation or research question does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed Implementation Scope
+      description: List affected modules (ml/, backend/, frontend/, datasets/, tests/).
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria & Metrics
+      description: How will correctness and performance be verified?
