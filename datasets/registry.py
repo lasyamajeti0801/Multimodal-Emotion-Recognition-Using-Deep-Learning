@@ -85,7 +85,7 @@ def get_dataset_status(raw_root: Path | None = None) -> list[dict[str, Any]]:
     """Inspect local availability of registered public datasets without fabricating counts."""
     base = raw_root or (Path(__file__).resolve().parent / "raw")
     statuses: list[dict[str, Any]] = []
-    for key, spec in DATASET_REGISTRY.items():
+    for _key, spec in DATASET_REGISTRY.items():
         path = base / spec.raw_subdir
         exists = path.exists() and any(path.iterdir()) if path.exists() else False
         file_count = sum(1 for p in path.rglob("*") if p.is_file()) if exists else 0
