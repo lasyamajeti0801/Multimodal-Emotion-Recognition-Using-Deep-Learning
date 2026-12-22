@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from backend.app.core.config import get_settings
 from backend.app.db.session import get_db
+from backend.app.schemas.analytics import DatasetsListResponse
 from backend.app.schemas.emotion import HealthResponse
 from backend.app.services.inference_service import get_fusion_predictor
 from datasets.registry import get_dataset_status
@@ -48,6 +49,6 @@ def health_check(db: Session = Depends(get_db)) -> HealthResponse:
     )
 
 
-@router.get("/datasets")
+@router.get("/datasets", response_model=DatasetsListResponse)
 def list_datasets() -> dict:
     return {"datasets": get_dataset_status()}
