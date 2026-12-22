@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Bar,
   BarChart,
@@ -11,8 +11,9 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { api } from "../api/client";
 import { EmptyState, LoadingState, SectionCard } from "../components/ui";
-import type { BenchmarkResponse, DatasetInfo } from "../types/emotion";
+import type { BenchmarkResponse, DatasetInfo, ExperimentRunItem } from "../types/emotion";
 
 export const ComparisonAndResearchPage: React.FC<{
   mode: "comparison" | "research";
@@ -20,6 +21,15 @@ export const ComparisonAndResearchPage: React.FC<{
   datasets: DatasetInfo[];
   loading: boolean;
 }> = ({ mode, benchmarks, datasets, loading }) => {
+  const [experimentRuns, setExperimentRuns] = useState<ExperimentRunItem[]>([]);
+
+  useEffect(() => {
+    if (mode !== "research") return;
+    api
+      .getExperiments()
+      .then((res) => setExperimentRuns(res.runs ?? []))
+      .catch(() => setExperimentRuns([]));
+  }, [mode]);
   if (loading && !benchmarks) {
     return <LoadingState label="Loading research experiments..." />;
   }
@@ -223,6 +233,44 @@ export const ComparisonAndResearchPage: React.FC<{
           </table>
         </div>
       </SectionCard>
+
+      {experimentRuns.length > 0 && (
+        <SectionCard
+          title="Persisted Experiment Runs (Database Log)"
+          subtitle="Synchronized from benchmark_summary.json into SQLAlchemy experiment_runs"
+        >
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                  <th className="py-2 pr-3 font-medium">Run Name</th>
+                  <th className="py-2 pr-3 font-medium">Model</th>
+                  <th className="py-2 pr-3 font-medium">Accuracy</th>
+                  <th className="py-2 pr-3 font-medium">Macro F1</th>
+                  <th className="py-2 pr-3 font-medium">ROC-AUC</th>
+                  <th className="py-2 font-medium">ECE</th>
+                </tr>
+              </thead>
+              <tbody>
+                {experimentRuns.map((run) => (
+                  <tr key={run.id} className="border-b border-slate-100 dark:border-slate-800/60">
+                    <td className="py-2 pr-3 font-mono text-slate-600 dark:text-slate-300">
+                      {run.run_name}
+                    </td>
+                    <td className="py-2 pr-3 font-medium">{run.model_name}</td>
+                    <td className="py-2 pr-3 font-mono">{(run.accuracy * 100).toFixed(1)}%</td>
+                    <td className="py-2 pr-3 font-mono">{(run.macro_f1 * 100).toFixed(1)}%</td>
+                    <td className="py-2 pr-3 font-mono">
+                      {run.roc_auc != null ? run.roc_auc.toFixed(3) : "N/A"}
+                    </td>
+                    <td className="py-2 font-mono">{run.ece != null ? run.ece.toFixed(4) : "N/A"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </SectionCard>
+      )}
     </div>
   );
 };
