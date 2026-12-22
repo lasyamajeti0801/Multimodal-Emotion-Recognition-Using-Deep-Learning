@@ -58,6 +58,8 @@ def test_facial_detector_model_and_gradcam() -> None:
     assert pred.emotion in EMOTION_LABELS
     assert abs(sum(pred.probabilities.values()) - 1.0) < 1e-3
     assert len(pred.embedding) == 128
+    assert pred.facial_geometry is not None
+    assert "facial_symmetry_score" in pred.facial_geometry
 
 
 def test_speech_feature_extraction_and_predictor() -> None:
