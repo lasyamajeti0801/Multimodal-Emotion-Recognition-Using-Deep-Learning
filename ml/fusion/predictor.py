@@ -15,6 +15,7 @@ from ml.common.config import get_ml_config
 from ml.common.taxonomy import EMOTION_LABELS, IDX_TO_LABEL, NUM_CLASSES
 from ml.facial.predictor import FacialEmotionPredictor, FacialPrediction
 from ml.fusion.models import DecisionLevelFusion, FeatureConcatFusionNet, GatedAttentionFusionNet
+from ml.fusion.shapley_xai import compute_exact_modality_shapley, normalize_shapley_shares
 from ml.speech.predictor import SpeechEmotionPredictor, SpeechPrediction
 from ml.text.predictor import TextEmotionPredictor, TextPrediction
 
@@ -30,6 +31,8 @@ class MultimodalPrediction:
     missing_modalities: list[str]
     fusion_strategy: str
     modality_weights: dict[str, float]
+    shapley_values: dict[str, float]
+    shapley_shares: dict[str, float]
     cross_modal_attention: list[list[float]]
     uncertainty_entropy: float
     confidence_tier: str
@@ -237,6 +240,22 @@ class MultimodalFusionPredictor:
         if missing_modalities:
             explanation += f" Missing modalities ({', '.join(missing_modalities)}) were masked safely."
 
+        shapley_vals: dict[str, float] = {"facial": 0.0, "speech": 0.0, "text": 0.0}
+        shapley_shares: dict[str, float] = {"facial": 0.0, "speech": 0.0, "text": 0.0}
+        if include_xai:
+            active_bits = [1.0 if face_pred else 0.0, 1.0 if speech_pred else 0.0, 1.0 if text_pred else 0.0]
+            shapley_vals = compute_exact_modality_shapley(
+                self.attention_model,
+                e_v,
+                e_a,
+                e_t,
+                active_bits,
+                confs,
+                target_class=top_idx,
+                temperature=self.temperature,
+            )
+            shapley_shares = normalize_shapley_shares(shapley_vals)
+
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
         return MultimodalPrediction(
             emotion=final_emotion,
@@ -246,6 +265,8 @@ class MultimodalFusionPredictor:
             missing_modalities=missing_modalities,
             fusion_strategy=chosen_strategy,
             modality_weights=w_dict,
+            shapley_values=shapley_vals,
+            shapley_shares=shapley_shares,
             cross_modal_attention=[[round(float(v), 4) for v in row] for row in cross_attn[0].cpu().tolist()],
             uncertainty_entropy=round(norm_entropy, 4),
             confidence_tier=tier,
@@ -266,6 +287,8 @@ class MultimodalFusionPredictor:
             "missing_modalities": pred.missing_modalities,
             "fusion_strategy": pred.fusion_strategy,
             "modality_weights": pred.modality_weights,
+            "shapley_values": pred.shapley_values,
+            "shapley_shares": pred.shapley_shares,
             "cross_modal_attention": pred.cross_modal_attention,
             "uncertainty_entropy": pred.uncertainty_entropy,
             "confidence_tier": pred.confidence_tier,
