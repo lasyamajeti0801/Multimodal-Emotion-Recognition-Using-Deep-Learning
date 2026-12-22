@@ -77,7 +77,7 @@ def predict_text(
 ) -> dict:
     predictor = get_fusion_predictor().text
     try:
-        pred = predictor.predict(req.text, include_xai=req.include_xai)
+        pred = predictor.predict(req.text, include_xai=req.include_xai, xai_method=req.xai_method)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 

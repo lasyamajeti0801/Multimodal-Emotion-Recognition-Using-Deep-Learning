@@ -14,6 +14,7 @@ import torch.nn.functional as F
 from ml.common.config import get_ml_config
 from ml.common.taxonomy import EMOTION_LABELS, IDX_TO_LABEL
 from ml.text.model import TextBiGRUAttention
+from ml.text.occlusion_xai import compute_token_occlusion_saliency
 from ml.text.preprocessor import SimpleWordTokenizer
 
 
@@ -79,7 +80,12 @@ class TextEmotionPredictor:
             except Exception:
                 self.hf_wrapper = None
 
-    def predict(self, text: str, include_xai: bool = True) -> TextPrediction:
+    def predict(
+        self,
+        text: str,
+        include_xai: bool = True,
+        xai_method: str = "attention",
+    ) -> TextPrediction:
         if not text or not text.strip():
             raise ValueError("Input text must be non-empty.")
 
@@ -119,10 +125,19 @@ class TextEmotionPredictor:
 
         attributions: list[dict[str, Any]] = []
         if include_xai and tokens:
-            weights = attn_w[0, : len(tokens)].cpu().numpy()
-            w_sum = max(float(np.sum(weights)), 1e-8)
-            for tok, w in zip(tokens, weights / w_sum, strict=False):
-                attributions.append({"token": tok, "weight": round(float(w), 4)})
+            if xai_method == "occlusion":
+                attributions = compute_token_occlusion_saliency(
+                    text,
+                    predict_probs_fn=lambda t: self.predict(t, include_xai=False).probabilities
+                    if t.strip()
+                    else {label: 1.0 / len(EMOTION_LABELS) for label in EMOTION_LABELS},
+                    target_emotion=emotion,
+                )
+            else:
+                weights = attn_w[0, : len(tokens)].cpu().numpy()
+                w_sum = max(float(np.sum(weights)), 1e-8)
+                for tok, w in zip(tokens, weights / w_sum, strict=False):
+                    attributions.append({"token": tok, "weight": round(float(w), 4)})
 
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
         return TextPrediction(

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 class TextInferenceRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=4000, description="Input text to classify.")
     include_xai: bool = True
+    xai_method: Literal["attention", "occlusion"] = "attention"
     save_history: bool = True
 
 
