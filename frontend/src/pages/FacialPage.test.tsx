@@ -28,6 +28,14 @@ describe("FacialPage", () => {
             face_detected: true,
             face_box: { x: 10, y: 10, width: 48, height: 48 },
             gradcam_overlay: "data:image/png;base64,AAAA",
+            facial_geometry: {
+              eyes_detected: 2,
+              smile_detected: true,
+              brow_contrast: 0.125,
+              mouth_openness_proxy: 0.34,
+              upper_lower_energy_ratio: 1.05,
+              facial_symmetry_score: 0.942,
+            },
             model_name: "FacialSEResNet (PyTorch)",
             checkpoint_loaded: true,
             latency_ms: 11.2,
@@ -48,6 +56,7 @@ describe("FacialPage", () => {
     await waitFor(() => {
       expect(screen.getByText("Frontal Face Detected")).toBeInTheDocument();
       expect(screen.getByAltText("Grad-CAM facial saliency")).toBeInTheDocument();
+      expect(screen.getByText("94.2%")).toBeInTheDocument();
     });
   });
 });
