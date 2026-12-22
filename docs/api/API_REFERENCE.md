@@ -61,6 +61,7 @@ Returns metadata, licenses, splitting protocols, and local disk availability for
 
 - `GET /api/v1/analytics/overview` — Live database prediction counts, mean confidence, mean latency, emotion distribution, and recent logs.
 - `GET /api/v1/analytics/benchmarks` — Real exported evaluation metrics (`experiments/results/benchmark_summary.json`).
+- `GET /api/v1/analytics/experiments` — Synchronizes `benchmark_summary.json` runs into the `experiment_runs` SQLAlchemy table and lists persisted experiment evaluations.
 - `GET /api/v1/history?modality=&emotion=&limit=50&offset=0` — Paginated prediction audit log.
 - `GET /api/v1/history/export?format=csv|json` — Download history export.
 - `DELETE /api/v1/history/{record_id}` — Remove a stored record.
