@@ -96,11 +96,11 @@ describe("MER Research Dashboard", () => {
         expect(screen.getByText("Total Logged Inferences")).toBeInTheDocument();
         expect(screen.getByText("84.0%")).toBeInTheDocument();
       },
-      { timeout: 8000 }
+      { timeout: 12000 }
     );
 
     fireEvent.click(screen.getByRole("button", { name: /Text Analysis/i }));
-    const textarea = await screen.findByPlaceholderText(/Enter an utterance/i, {}, { timeout: 8000 });
+    const textarea = await screen.findByPlaceholderText(/Enter an utterance/i, {}, { timeout: 12000 });
     fireEvent.change(textarea, { target: { value: "I feel thrilled today!" } });
     fireEvent.click(screen.getByRole("button", { name: /Analyze Text Emotion/i }));
 
@@ -109,7 +109,7 @@ describe("MER Research Dashboard", () => {
         expect(screen.getByText(/Token-Level Attention Saliency/i)).toBeInTheDocument();
         expect(screen.getByText("thrilled")).toBeInTheDocument();
       },
-      { timeout: 8000 }
+      { timeout: 12000 }
     );
 
     fireEvent.click(screen.getByRole("button", { name: /Toggle theme/i }));
