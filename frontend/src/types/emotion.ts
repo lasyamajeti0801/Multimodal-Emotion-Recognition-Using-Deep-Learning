@@ -225,3 +225,15 @@ export interface DatasetInfo {
   is_present_locally: boolean;
   local_file_count: number;
 }
+
+export interface ExperimentRunItem {
+  id: number;
+  created_at: string;
+  run_name: string;
+  dataset_name: string;
+  model_name: string;
+  accuracy: number;
+  macro_f1: number;
+  roc_auc: number | null;
+  ece: number | null;
+}
