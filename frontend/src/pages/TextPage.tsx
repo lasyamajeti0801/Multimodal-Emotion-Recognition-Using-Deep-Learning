@@ -14,6 +14,7 @@ const SAMPLE_PROMPTS = [
 
 export const TextPage: React.FC<{ onDataMutated: () => void }> = ({ onDataMutated }) => {
   const [text, setText] = useState("");
+  const [xaiMethod, setXaiMethod] = useState<"attention" | "occlusion">("attention");
   const [result, setResult] = useState<TextPredictionResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -24,7 +25,7 @@ export const TextPage: React.FC<{ onDataMutated: () => void }> = ({ onDataMutate
     setError(null);
     setLoading(true);
     try {
-      const res = await api.predictText(text.trim());
+      const res = await api.predictText(text.trim(), xaiMethod);
       setResult(res);
       onDataMutated();
     } catch (err) {
@@ -57,13 +58,31 @@ export const TextPage: React.FC<{ onDataMutated: () => void }> = ({ onDataMutate
               className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
             />
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <button
-                type="submit"
-                disabled={loading || !text.trim()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-500 disabled:opacity-50 transition"
-              >
-                <Send className="h-3.5 w-3.5" /> Analyze Text Emotion
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="submit"
+                  disabled={loading || !text.trim()}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-500 disabled:opacity-50 transition"
+                >
+                  <Send className="h-3.5 w-3.5" /> Analyze Text Emotion
+                </button>
+                <div className="inline-flex rounded-lg border border-slate-300 dark:border-slate-700 p-0.5 text-[11px]">
+                  {(["attention", "occlusion"] as const).map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setXaiMethod(m)}
+                      className={`rounded-md px-2 py-1 capitalize transition ${
+                        xaiMethod === m
+                          ? "bg-sky-500/15 font-semibold text-sky-600 dark:text-sky-400"
+                          : "text-slate-500"
+                      }`}
+                    >
+                      {m}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <span className="text-[11px] text-slate-500">{text.length} / 4000 chars</span>
             </div>
           </form>

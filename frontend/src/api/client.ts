@@ -75,11 +75,19 @@ export const api = {
     return parseResponse<SpeechPredictionResponse>(res);
   },
 
-  predictText: async (text: string): Promise<TextPredictionResponse> => {
+  predictText: async (
+    text: string,
+    xaiMethod: "attention" | "occlusion" = "attention"
+  ): Promise<TextPredictionResponse> => {
     const res = await fetch(`${API_BASE}/predict/text`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, include_xai: true, save_history: true }),
+      body: JSON.stringify({
+        text,
+        include_xai: true,
+        xai_method: xaiMethod,
+        save_history: true,
+      }),
     });
     return parseResponse<TextPredictionResponse>(res);
   },
