@@ -111,5 +111,9 @@ describe("MER Research Dashboard", () => {
       },
       { timeout: 8000 }
     );
+
+    fireEvent.click(screen.getByRole("button", { name: /Toggle theme/i }));
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(window.localStorage.getItem("mer_theme")).toBe("dark");
   });
 });
