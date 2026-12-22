@@ -259,6 +259,27 @@ export const MultimodalPage: React.FC<{ onDataMutated: () => void }> = ({ onData
                     );
                   })}
 
+                  {result.shapley_shares && (
+                    <div className="pt-2">
+                      <div className="mb-1.5 text-xs font-semibold">
+                        Exact Cooperative-Game Shapley Shares
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
+                        {["facial", "speech", "text"].map((mod) => (
+                          <div
+                            key={mod}
+                            className="rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2"
+                          >
+                            <div className="capitalize text-slate-500">{mod}</div>
+                            <div className="font-mono font-semibold text-sky-600 dark:text-sky-400">
+                              {((result.shapley_shares?.[mod] ?? 0) * 100).toFixed(1)}%
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   <div className="pt-2">
                     <div className="mb-1.5 text-xs font-semibold">
                       Fusion Strategy Comparison (Same Input)
