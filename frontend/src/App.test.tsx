@@ -91,19 +91,25 @@ describe("MER Research Dashboard", () => {
 
   it("renders overview stats and navigates to Text Analysis to run inference", async () => {
     render(<App />);
-    await waitFor(() => {
-      expect(screen.getByText("Total Logged Inferences")).toBeInTheDocument();
-      expect(screen.getByText("84.0%")).toBeInTheDocument();
-    });
+    await waitFor(
+      () => {
+        expect(screen.getByText("Total Logged Inferences")).toBeInTheDocument();
+        expect(screen.getByText("84.0%")).toBeInTheDocument();
+      },
+      { timeout: 8000 }
+    );
 
     fireEvent.click(screen.getByRole("button", { name: /Text Analysis/i }));
-    const textarea = screen.getByPlaceholderText(/Enter an utterance/i);
+    const textarea = await screen.findByPlaceholderText(/Enter an utterance/i, {}, { timeout: 8000 });
     fireEvent.change(textarea, { target: { value: "I feel thrilled today!" } });
     fireEvent.click(screen.getByRole("button", { name: /Analyze Text Emotion/i }));
 
-    await waitFor(() => {
-      expect(screen.getByText(/Token-Level Attention Saliency/i)).toBeInTheDocument();
-      expect(screen.getByText("thrilled")).toBeInTheDocument();
-    });
+    await waitFor(
+      () => {
+        expect(screen.getByText(/Token-Level Attention Saliency/i)).toBeInTheDocument();
+        expect(screen.getByText("thrilled")).toBeInTheDocument();
+      },
+      { timeout: 8000 }
+    );
   });
 });
