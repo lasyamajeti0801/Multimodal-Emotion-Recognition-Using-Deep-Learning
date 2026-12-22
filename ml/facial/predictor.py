@@ -15,6 +15,7 @@ from ml.common.config import get_ml_config
 from ml.common.taxonomy import EMOTION_LABELS, IDX_TO_LABEL
 from ml.facial.detector import decode_image_bytes, detect_and_preprocess_face
 from ml.facial.gradcam import compute_gradcam_heatmap, render_gradcam_overlay_base64
+from ml.facial.landmarks import extract_facial_geometry
 from ml.facial.model import FacialSEResNet
 
 
@@ -28,6 +29,7 @@ class FacialPrediction:
     face_detected: bool
     face_box: dict[str, int] | None
     gradcam_overlay: str | None
+    facial_geometry: dict[str, Any] | None
     embedding: list[float]
     model_name: str
     checkpoint_loaded: bool
@@ -78,9 +80,11 @@ class FacialEmotionPredictor:
         prob_map = {label: round(float(probs_np[i]), 6) for i, label in enumerate(EMOTION_LABELS)}
 
         overlay: str | None = None
+        geometry: dict[str, Any] | None = None
         if include_xai:
             heatmap = compute_gradcam_heatmap(self.model, tensor, target_class=top_idx)
             overlay = render_gradcam_overlay_base64(det.gray_48x48, heatmap)
+            geometry = extract_facial_geometry(det.gray_48x48).to_dict()
 
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
         return FacialPrediction(
@@ -90,6 +94,7 @@ class FacialEmotionPredictor:
             face_detected=det.face_detected,
             face_box=det.box,
             gradcam_overlay=overlay,
+            facial_geometry=geometry,
             embedding=[round(float(v), 6) for v in emb[0].cpu().tolist()],
             model_name="FacialSEResNet (PyTorch)",
             checkpoint_loaded=self.checkpoint_loaded,
@@ -105,6 +110,7 @@ class FacialEmotionPredictor:
             "face_detected": pred.face_detected,
             "face_box": pred.face_box,
             "gradcam_overlay": pred.gradcam_overlay,
+            "facial_geometry": pred.facial_geometry,
             "model_name": pred.model_name,
             "checkpoint_loaded": pred.checkpoint_loaded,
             "latency_ms": pred.latency_ms,
