@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { GitMerge, Mic, Square, Upload, X } from "lucide-react";
 import { api } from "../api/client";
+import { CrossModalAttentionMatrix } from "../components/CrossModalAttentionMatrix";
 import { ProbabilityChart } from "../components/ProbabilityChart";
 import { EmotionBadge, EmptyState, ErrorBanner, LoadingState, SectionCard } from "../components/ui";
 import type { MultimodalPredictionResponse } from "../types/emotion";
@@ -278,6 +279,10 @@ export const MultimodalPage: React.FC<{ onDataMutated: () => void }> = ({ onData
                         ))}
                       </div>
                     </div>
+                  )}
+
+                  {result.cross_modal_attention && (
+                    <CrossModalAttentionMatrix matrix={result.cross_modal_attention} />
                   )}
 
                   <div className="pt-2">
