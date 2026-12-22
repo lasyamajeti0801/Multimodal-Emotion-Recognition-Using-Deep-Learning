@@ -15,12 +15,15 @@ describe("TextPage", () => {
 
     render(<TextPage onDataMutated={() => {}} />);
     fireEvent.click(screen.getByRole("button", { name: "Example 1" }));
+    fireEvent.click(screen.getByRole("button", { name: "occlusion" }));
     const textarea = screen.getByPlaceholderText(/Enter an utterance/i) as HTMLTextAreaElement;
     expect(textarea.value).toContain("thrilled");
 
     fireEvent.click(screen.getByRole("button", { name: /Analyze Text Emotion/i }));
     await waitFor(() => {
       expect(screen.getByText("Text model busy")).toBeInTheDocument();
+      const bodyStr = String((fetchMock.mock.calls[0]?.[1] as RequestInit)?.body ?? "");
+      expect(bodyStr).toContain('"xai_method":"occlusion"');
     });
   });
 });
