@@ -14,7 +14,7 @@ from sklearn.metrics import (
     roc_curve,
 )
 
-from ml.common.taxonomy import EMOTION_LABELS, NUM_CLASSES
+from ml.common.taxonomy import EMOTION_LABELS
 
 
 @dataclass

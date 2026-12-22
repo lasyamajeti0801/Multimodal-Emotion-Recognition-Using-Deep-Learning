@@ -6,8 +6,8 @@ from ml.common.seed import set_global_seed
 from ml.common.taxonomy import (
     EMOTION_COLORS,
     EMOTION_LABELS,
-    LABEL_TO_IDX,
     IDX_TO_LABEL,
+    LABEL_TO_IDX,
     NUM_CLASSES,
     map_dataset_label,
 )
