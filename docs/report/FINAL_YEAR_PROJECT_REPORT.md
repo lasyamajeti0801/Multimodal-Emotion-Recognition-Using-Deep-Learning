@@ -28,7 +28,8 @@
 - **5.5 Full-Stack Application:** FastAPI REST/WebSocket backend (`backend/`), React + TypeScript + Tailwind + Recharts dashboard (`frontend/`), and Docker Compose PostgreSQL deployment (`docker/`).
 
 ## Chapter 6: Experimental Results & Performance Evaluation
-- Full verified experimental tables, confusion matrices, ROC-AUC, ECE/Brier calibration, missing-modality ablation across 7 subsets, and public GoEmotions/MELD benchmarks in [RESEARCH_PAPER_DRAFT.md](../research/RESEARCH_PAPER_DRAFT.md) and `experiments/results/benchmark_summary.json`.
+- Full verified experimental tables, confusion matrices, ROC-AUC, ECE/Brier calibration, missing-modality ablation across 7 subsets, speech channel ablation (`experiments/results/speech_ablation.json`), facial CLAHE ablation (`experiments/results/facial_ablation.json`), paired bootstrap 95% CIs, exact McNemar significance tests (`research/results/statistical_significance.json`), and public GoEmotions/MELD benchmarks in [RESEARCH_PAPER_DRAFT.md](../research/RESEARCH_PAPER_DRAFT.md) and `experiments/results/benchmark_summary.json`.
+- Publication-ready matplotlib figures generated via `research/generate_plots.py` under `research/figures/`.
 
 ## Chapter 7: Testing, Validation & Software Engineering Workflow
 - Automated verification across Pytest (unit, ML, API, WebSocket, DB), Ruff linting, TypeScript + Vite build, Vitest + React Testing Library, and Playwright E2E specs.
