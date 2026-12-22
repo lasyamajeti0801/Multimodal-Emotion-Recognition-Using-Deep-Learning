@@ -61,6 +61,12 @@ Human affective expression is inherently multimodal, conveyed simultaneously thr
 | GoEmotions (Apache-2.0) | 6,000 / 1,500 / 1,500 | 49.73% | 40.49% | 0.7760 | 0.0165 |
 | MELD Utterances (GPL-3.0) | 9,989 / 1,109 / 2,610 | 43.03% | 32.28% | 0.7372 | 0.0327 |
 
+### Table IV: Additional Ablations & Statistical Significance (`research/results/statistical_significance.json`)
+- **Speech Feature Ablation (`168` samples, `34` test, `10` epochs):** MFCC-only (40 ch): `100.0%` Acc (`ECE=0.0211`); MFCC+Mel (104 ch): `100.0%` Acc (`ECE=0.0604`); Full 115-ch Prosody+Spectral: `100.0%` Acc (`ECE=0.0218`).
+- **Facial Preprocessing Ablation (`168` samples, `34` test, `10` epochs):** Raw grayscale: `55.88%` Acc (`0.9532` ROC-AUC); CLAHE-normalized: `23.53%` Acc (`0.8679` ROC-AUC, `ECE=0.0297`).
+- **Bootstrap 95% Accuracy CIs (`68` test samples, 1,000 resamples):** `GatedAttentionFusionNet` `1.0000 [1.0000, 1.0000]`, `FacialSEResNet` `0.9559 [0.8971, 1.0000]`, `TextBiGRUAttention` `0.7794 [0.6765, 0.8676]`.
+- **Exact McNemar Significance Test:** `GatedAttentionFusionNet` vs. `TextBiGRUAttention` yielded `15` discordant pairs favoring fusion (`p = 6.1e-05`, statistically significant at $\alpha = 0.05$).
+
 ---
 
 ## IV. Conclusion & Future Work
