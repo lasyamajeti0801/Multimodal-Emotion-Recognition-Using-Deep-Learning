@@ -107,6 +107,35 @@ export const FacialPage: React.FC<{ onDataMutated: () => void }> = ({ onDataMuta
               </div>
 
               <ProbabilityChart probabilities={result.probabilities} />
+
+              {result.facial_geometry && (
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+                  <div className="mb-2 text-xs font-semibold">
+                    Facial Action-Region & Symmetry Descriptors
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 text-[11px]">
+                    <div className="rounded bg-slate-50 dark:bg-slate-950 p-2">
+                      <div className="text-slate-500">Symmetry Score</div>
+                      <div className="font-mono font-semibold">
+                        {(result.facial_geometry.facial_symmetry_score * 100).toFixed(1)}%
+                      </div>
+                    </div>
+                    <div className="rounded bg-slate-50 dark:bg-slate-950 p-2">
+                      <div className="text-slate-500">Eyes / Smile</div>
+                      <div className="font-mono font-semibold">
+                        {result.facial_geometry.eyes_detected} eyes ·{" "}
+                        {result.facial_geometry.smile_detected ? "Smile" : "Neutral"}
+                      </div>
+                    </div>
+                    <div className="rounded bg-slate-50 dark:bg-slate-950 p-2">
+                      <div className="text-slate-500">Brow Contrast</div>
+                      <div className="font-mono font-semibold">
+                        {result.facial_geometry.brow_contrast.toFixed(3)}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             <EmptyState

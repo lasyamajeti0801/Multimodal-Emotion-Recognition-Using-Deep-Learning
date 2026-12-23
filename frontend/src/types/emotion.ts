@@ -46,6 +46,14 @@ export interface FacialPredictionResponse {
   face_detected: boolean;
   face_box: { x: number; y: number; width: number; height: number } | null;
   gradcam_overlay: string | null;
+  facial_geometry?: {
+    eyes_detected: number;
+    smile_detected: boolean;
+    brow_contrast: number;
+    mouth_openness_proxy: number;
+    upper_lower_energy_ratio: number;
+    facial_symmetry_score: number;
+  } | null;
   model_name: string;
   checkpoint_loaded: boolean;
   latency_ms: number;
