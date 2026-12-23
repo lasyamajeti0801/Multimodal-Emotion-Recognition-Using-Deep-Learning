@@ -1,0 +1,21 @@
+{
+  "total_samples": 168,
+  "test_samples": 34,
+  "epochs": 10,
+  "variants": {
+    "raw_grayscale": {
+      "accuracy": 0.5588,
+      "macro_f1": 0.4933,
+      "roc_auc_macro": 0.9532,
+      "ece": 0.1984,
+      "train_seconds": 15.89
+    },
+    "clahe_normalized": {
+      "accuracy": 0.2353,
+      "macro_f1": 0.1105,
+      "roc_auc_macro": 0.8679,
+      "ece": 0.0297,
+      "train_seconds": 15.27
+    }
+  }
+}

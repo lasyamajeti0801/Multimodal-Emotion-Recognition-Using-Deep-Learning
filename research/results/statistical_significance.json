@@ -1,0 +1,63 @@
+{
+  "test_samples": 68,
+  "bootstrap_95_ci": {
+    "facial_se_resnet": {
+      "metric_name": "accuracy",
+      "point_estimate": 0.9559,
+      "ci_low_95": 0.8971,
+      "ci_high_95": 1.0,
+      "n_samples": 68,
+      "n_bootstrap": 1000
+    },
+    "speech_cnn_bilstm": {
+      "metric_name": "accuracy",
+      "point_estimate": 1.0,
+      "ci_low_95": 1.0,
+      "ci_high_95": 1.0,
+      "n_samples": 68,
+      "n_bootstrap": 1000
+    },
+    "text_bigru_attention": {
+      "metric_name": "accuracy",
+      "point_estimate": 0.7794,
+      "ci_low_95": 0.6765,
+      "ci_high_95": 0.8676,
+      "n_samples": 68,
+      "n_bootstrap": 1000
+    },
+    "fusion_gated_attention": {
+      "metric_name": "accuracy",
+      "point_estimate": 1.0,
+      "ci_low_95": 1.0,
+      "ci_high_95": 1.0,
+      "n_samples": 68,
+      "n_bootstrap": 1000
+    }
+  },
+  "mcnemar_tests": {
+    "fusion_vs_text": {
+      "n_samples": 68,
+      "a_only_correct": 15,
+      "b_only_correct": 0,
+      "discordant_pairs": 15,
+      "p_value": 6.1e-05,
+      "significant_at_0_05": true
+    },
+    "fusion_vs_facial": {
+      "n_samples": 68,
+      "a_only_correct": 3,
+      "b_only_correct": 0,
+      "discordant_pairs": 3,
+      "p_value": 0.25,
+      "significant_at_0_05": false
+    },
+    "fusion_vs_speech": {
+      "n_samples": 68,
+      "a_only_correct": 0,
+      "b_only_correct": 0,
+      "discordant_pairs": 0,
+      "p_value": 1.0,
+      "significant_at_0_05": false
+    }
+  }
+}
