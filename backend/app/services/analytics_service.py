@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from backend.app.core.config import get_settings
 from backend.app.db.models import ExperimentRunRecord, PredictionRecord
+from backend.app.db.repositories import ExperimentRunRepository
 from ml.common.taxonomy import EMOTION_COLORS, EMOTION_LABELS
 
 
@@ -81,7 +82,7 @@ def load_benchmark_results() -> dict[str, Any]:
 
 def sync_experiment_runs_from_benchmarks(db: Session) -> list[dict[str, Any]]:
     """Sync exported benchmark_summary.json models into experiment_runs table if empty."""
-    existing = db.scalars(select(ExperimentRunRecord).order_by(ExperimentRunRecord.id.asc())).all()
+    existing = ExperimentRunRepository(db).list_all()
     if existing:
         return [_exp_to_dict(r) for r in existing]
 

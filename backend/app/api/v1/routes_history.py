@@ -8,10 +8,10 @@ import json
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import Response
-from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from backend.app.db.models import PredictionRecord
+from backend.app.db.repositories import PredictionRepository
 from backend.app.db.session import get_db
 from backend.app.schemas.emotion import HistoryItemResponse, HistoryListResponse
 
@@ -46,19 +46,12 @@ def list_history(
     offset: int = Query(0, ge=0),
     db: Session = Depends(get_db),
 ) -> HistoryListResponse:
-    stmt = select(PredictionRecord)
-    count_stmt = select(func.count(PredictionRecord.id))
-    if modality:
-        stmt = stmt.where(PredictionRecord.modality == modality)
-        count_stmt = count_stmt.where(PredictionRecord.modality == modality)
-    if emotion:
-        stmt = stmt.where(PredictionRecord.predicted_emotion == emotion)
-        count_stmt = count_stmt.where(PredictionRecord.predicted_emotion == emotion)
-
-    total = int(db.scalar(count_stmt) or 0)
-    rows = db.scalars(
-        stmt.order_by(PredictionRecord.created_at.desc()).offset(offset).limit(limit)
-    ).all()
+    total, rows = PredictionRepository(db).list_filtered(
+        modality=modality,
+        emotion=emotion,
+        limit=limit,
+        offset=offset,
+    )
     return HistoryListResponse(
         total=total,
         limit=limit,
@@ -72,7 +65,7 @@ def export_history(
     format: str = Query("json", pattern="^(json|csv)$"),
     db: Session = Depends(get_db),
 ) -> Response:
-    rows = db.scalars(select(PredictionRecord).order_by(PredictionRecord.created_at.desc()).limit(1000)).all()
+    _, rows = PredictionRepository(db).list_filtered(limit=1000, offset=0)
     items = [_to_schema(r).model_dump(mode="json") for r in rows]
 
     if format == "csv":
@@ -109,9 +102,6 @@ def export_history(
 
 @router.delete("/{record_id}")
 def delete_history_item(record_id: int, db: Session = Depends(get_db)) -> dict:
-    rec = db.get(PredictionRecord, record_id)
-    if rec is None:
+    if not PredictionRepository(db).delete_by_id(record_id):
         raise HTTPException(status_code=404, detail=f"Prediction record {record_id} not found.")
-    db.delete(rec)
-    db.commit()
     return {"deleted": True, "id": record_id}
