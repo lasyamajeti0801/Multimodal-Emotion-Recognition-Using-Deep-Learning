@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import {
   Activity,
   BarChart3,
@@ -16,22 +16,41 @@ import {
   X,
 } from "lucide-react";
 import { api } from "./api/client";
-import { ErrorBanner } from "./components/ui";
-import { AnalyticsPage } from "./pages/AnalyticsPage";
-import { ComparisonAndResearchPage } from "./pages/ComparisonAndResearchPage";
-import { FacialPage } from "./pages/FacialPage";
-import { HistoryPage } from "./pages/HistoryPage";
-import { MultimodalPage } from "./pages/MultimodalPage";
-import { OverviewPage } from "./pages/OverviewPage";
-import { RealtimePage } from "./pages/RealtimePage";
-import { SpeechPage } from "./pages/SpeechPage";
-import { TextPage } from "./pages/TextPage";
+import { ErrorBanner, LoadingState } from "./components/ui";
 import type {
   BenchmarkResponse,
   DatasetInfo,
   HealthStatus,
   OverviewAnalytics,
 } from "./types/emotion";
+
+const OverviewPage = lazy(() =>
+  import("./pages/OverviewPage").then((m) => ({ default: m.OverviewPage }))
+);
+const RealtimePage = lazy(() =>
+  import("./pages/RealtimePage").then((m) => ({ default: m.RealtimePage }))
+);
+const FacialPage = lazy(() =>
+  import("./pages/FacialPage").then((m) => ({ default: m.FacialPage }))
+);
+const SpeechPage = lazy(() =>
+  import("./pages/SpeechPage").then((m) => ({ default: m.SpeechPage }))
+);
+const TextPage = lazy(() => import("./pages/TextPage").then((m) => ({ default: m.TextPage })));
+const MultimodalPage = lazy(() =>
+  import("./pages/MultimodalPage").then((m) => ({ default: m.MultimodalPage }))
+);
+const AnalyticsPage = lazy(() =>
+  import("./pages/AnalyticsPage").then((m) => ({ default: m.AnalyticsPage }))
+);
+const ComparisonAndResearchPage = lazy(() =>
+  import("./pages/ComparisonAndResearchPage").then((m) => ({
+    default: m.ComparisonAndResearchPage,
+  }))
+);
+const HistoryPage = lazy(() =>
+  import("./pages/HistoryPage").then((m) => ({ default: m.HistoryPage }))
+);
 
 const NAV_ITEMS = [
   { id: "overview", label: "Overview", icon: Activity },
@@ -185,39 +204,51 @@ export function App() {
         <main className="flex-1 p-4 lg:p-6 space-y-5 max-w-7xl w-full mx-auto">
           {bannerError && <ErrorBanner message={bannerError} />}
 
-          {activeTab === "overview" && (
-            <OverviewPage
-              health={health}
-              overview={overview}
-              loading={loading}
-              onNavigate={setActiveTab}
-            />
-          )}
-          {activeTab === "realtime" && <RealtimePage onDataMutated={() => void refreshGlobalData()} />}
-          {activeTab === "facial" && <FacialPage onDataMutated={() => void refreshGlobalData()} />}
-          {activeTab === "speech" && <SpeechPage onDataMutated={() => void refreshGlobalData()} />}
-          {activeTab === "text" && <TextPage onDataMutated={() => void refreshGlobalData()} />}
-          {activeTab === "multimodal" && (
-            <MultimodalPage onDataMutated={() => void refreshGlobalData()} />
-          )}
-          {activeTab === "analytics" && <AnalyticsPage benchmarks={benchmarks} loading={loading} />}
-          {activeTab === "comparison" && (
-            <ComparisonAndResearchPage
-              mode="comparison"
-              benchmarks={benchmarks}
-              datasets={datasets}
-              loading={loading}
-            />
-          )}
-          {activeTab === "research" && (
-            <ComparisonAndResearchPage
-              mode="research"
-              benchmarks={benchmarks}
-              datasets={datasets}
-              loading={loading}
-            />
-          )}
-          {activeTab === "history" && <HistoryPage onDataMutated={() => void refreshGlobalData()} />}
+          <Suspense fallback={<LoadingState label="Loading dashboard view..." />}>
+            {activeTab === "overview" && (
+              <OverviewPage
+                health={health}
+                overview={overview}
+                loading={loading}
+                onNavigate={setActiveTab}
+              />
+            )}
+            {activeTab === "realtime" && (
+              <RealtimePage onDataMutated={() => void refreshGlobalData()} />
+            )}
+            {activeTab === "facial" && (
+              <FacialPage onDataMutated={() => void refreshGlobalData()} />
+            )}
+            {activeTab === "speech" && (
+              <SpeechPage onDataMutated={() => void refreshGlobalData()} />
+            )}
+            {activeTab === "text" && <TextPage onDataMutated={() => void refreshGlobalData()} />}
+            {activeTab === "multimodal" && (
+              <MultimodalPage onDataMutated={() => void refreshGlobalData()} />
+            )}
+            {activeTab === "analytics" && (
+              <AnalyticsPage benchmarks={benchmarks} loading={loading} />
+            )}
+            {activeTab === "comparison" && (
+              <ComparisonAndResearchPage
+                mode="comparison"
+                benchmarks={benchmarks}
+                datasets={datasets}
+                loading={loading}
+              />
+            )}
+            {activeTab === "research" && (
+              <ComparisonAndResearchPage
+                mode="research"
+                benchmarks={benchmarks}
+                datasets={datasets}
+                loading={loading}
+              />
+            )}
+            {activeTab === "history" && (
+              <HistoryPage onDataMutated={() => void refreshGlobalData()} />
+            )}
+          </Suspense>
         </main>
       </div>
     </div>
