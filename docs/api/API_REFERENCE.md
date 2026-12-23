@@ -29,7 +29,7 @@ Returns metadata, licenses, splitting protocols, and local disk availability for
 
 ### `POST /api/v1/predict/text`
 - **Content-Type:** `application/json`
-- **Body:** `{ "text": "...", "include_xai": true, "save_history": true }`
+- **Body:** `{ "text": "...", "include_xai": true, "xai_method": "attention" | "occlusion", "save_history": true }`
 - **Returns:** `emotion`, `confidence`, `probabilities`, `tokens`, `token_attributions`, `model_name`, `latency_ms`.
 
 ### `POST /api/v1/predict/multimodal`
