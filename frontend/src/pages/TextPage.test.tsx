@@ -8,7 +8,7 @@ describe("TextPage", () => {
   });
 
   it("populates quick sample prompt and displays error banner on API failure", async () => {
-    const fetchMock = vi.fn(() =>
+    const fetchMock = vi.fn((_input: RequestInfo | URL, _init?: RequestInit) =>
       Promise.resolve(new Response(JSON.stringify({ detail: "Text model busy" }), { status: 500 }))
     );
     vi.stubGlobal("fetch", fetchMock);
@@ -22,7 +22,8 @@ describe("TextPage", () => {
     fireEvent.click(screen.getByRole("button", { name: /Analyze Text Emotion/i }));
     await waitFor(() => {
       expect(screen.getByText("Text model busy")).toBeInTheDocument();
-      const bodyStr = String((fetchMock.mock.calls[0]?.[1] as RequestInit)?.body ?? "");
+      const callInit = fetchMock.mock.calls[0]?.[1];
+      const bodyStr = String(callInit?.body ?? "");
       expect(bodyStr).toContain('"xai_method":"occlusion"');
     });
   });
