@@ -11,4 +11,4 @@
 | **GoEmotions** | Text (28 labels -> 7 Ekman) | Apache-2.0 | Official Google Research Ekman taxonomy mapping. Place under `datasets/raw/goemotions/`. |
 
 ## Leakage Prevention
-All dataset splits use `datasets.splits.leakage_free_split`, grouping samples by speaker/actor/dialogue identifier (`group_id`) so the same speaker or dialogue never appears in both training and evaluation splits.
+All dataset splits use `datasets.splits.leakage_free_split`, grouping samples by speaker/actor/dialogue identifier (`group_id`) so the same speaker or dialogue never appears in both training and evaluation splits. Prior to splitting, `datasets.deduplication.deduplicate_samples` removes duplicate normalized text utterances and identical media files via SHA-256 content hashing.
