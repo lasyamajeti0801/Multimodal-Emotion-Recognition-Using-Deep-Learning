@@ -1,6 +1,7 @@
 import type {
   BenchmarkResponse,
   DatasetInfo,
+  ExperimentRunItem,
   FacialPredictionResponse,
   HealthStatus,
   HistoryItem,
@@ -47,6 +48,11 @@ export const api = {
   getBenchmarks: async (): Promise<BenchmarkResponse> => {
     const res = await fetch(`${API_BASE}/analytics/benchmarks`);
     return parseResponse<BenchmarkResponse>(res);
+  },
+
+  getExperiments: async (): Promise<{ total: number; runs: ExperimentRunItem[] }> => {
+    const res = await fetch(`${API_BASE}/analytics/experiments`);
+    return parseResponse<{ total: number; runs: ExperimentRunItem[] }>(res);
   },
 
   predictFacial: async (file: File, sourceType = "upload"): Promise<FacialPredictionResponse> => {

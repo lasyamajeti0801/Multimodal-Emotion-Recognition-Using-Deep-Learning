@@ -143,6 +143,29 @@ describe("Research Dashboard Pages", () => {
           )
         );
       }
+      if (url.includes("/analytics/experiments")) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              total: 1,
+              runs: [
+                {
+                  id: 1,
+                  created_at: new Date().toISOString(),
+                  run_name: "controlled_fusion_gated_attention",
+                  dataset_name: "Controlled Multimodal Split",
+                  model_name: "Gated Cross-Modal Attention Fusion",
+                  accuracy: 1.0,
+                  macro_f1: 1.0,
+                  roc_auc: 1.0,
+                  ece: 0.0167,
+                },
+              ],
+            }),
+            { status: 200 }
+          )
+        );
+      }
       return Promise.resolve(new Response("{}", { status: 200 }));
     });
     vi.stubGlobal("fetch", fetchMock);
@@ -151,6 +174,12 @@ describe("Research Dashboard Pages", () => {
       <div>
         <MultimodalPage onDataMutated={() => {}} />
         <HistoryPage onDataMutated={() => {}} />
+        <ComparisonAndResearchPage
+          mode="research"
+          benchmarks={SAMPLE_BENCHMARKS}
+          datasets={[]}
+          loading={false}
+        />
       </div>
     );
 
@@ -161,6 +190,7 @@ describe("Research Dashboard Pages", () => {
     await waitFor(() => {
       expect(screen.getByText(/Predicted 'happy' via gated_attention/i)).toBeInTheDocument();
       expect(screen.getByText("txt:delighted")).toBeInTheDocument();
+      expect(screen.getByText("controlled_fusion_gated_attention")).toBeInTheDocument();
     });
   });
 });
