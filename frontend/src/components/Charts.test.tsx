@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ConfusionMatrixChart } from "./ConfusionMatrixChart";
+import { CrossModalAttentionMatrix } from "./CrossModalAttentionMatrix";
 import { MelHeatmap } from "./MelHeatmap";
 import { ProbabilityChart } from "./ProbabilityChart";
 import { RocCurveChart } from "./RocCurveChart";
@@ -51,11 +52,19 @@ describe("Visualization & UI Components", () => {
           }}
         />
         <MelHeatmap melPreview={mel} waveformPreview={wave} />
+        <CrossModalAttentionMatrix
+          matrix={[
+            [0.6, 0.2, 0.2],
+            [0.1, 0.7, 0.2],
+            [0.2, 0.3, 0.5],
+          ]}
+        />
       </div>
     );
 
     expect(screen.getByText("True \\ Pred")).toBeInTheDocument();
     expect(screen.getByText(/Log-Mel Spectrogram/i)).toBeInTheDocument();
     expect(screen.getByText(/Normalized Amplitude Envelope/i)).toBeInTheDocument();
+    expect(screen.getByText(/3x3 Cross-Modal Self-Attention Matrix/i)).toBeInTheDocument();
   });
 });
