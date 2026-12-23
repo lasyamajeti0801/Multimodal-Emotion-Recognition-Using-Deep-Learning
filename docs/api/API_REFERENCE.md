@@ -20,7 +20,7 @@ Returns metadata, licenses, splitting protocols, and local disk availability for
 ### `POST /api/v1/predict/facial`
 - **Content-Type:** `multipart/form-data`
 - **Fields:** `file` (PNG/JPEG/WebP), `include_xai` (bool, default `true`), `save_history` (bool, default `true`), `source_type` (str)
-- **Returns:** `emotion`, `confidence`, 7-class `probabilities`, `face_detected`, `face_box`, base64 `gradcam_overlay`, `latency_ms`, and optional `record_id`.
+- **Returns:** `emotion`, `confidence`, 7-class `probabilities`, `face_detected`, `face_box`, base64 `gradcam_overlay`, `facial_geometry` (eye/smile flags, brow contrast, symmetry score), `latency_ms`, and optional `record_id`.
 
 ### `POST /api/v1/predict/speech`
 - **Content-Type:** `multipart/form-data`
