@@ -6,6 +6,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
+    fileParallelism: false,
     testTimeout: 15000,
     setupFiles: "./src/setupTests.ts",
     exclude: ["node_modules", "dist", "e2e/**"],
