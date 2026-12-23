@@ -72,7 +72,7 @@ export function App() {
       const saved = window.localStorage.getItem("mer_theme");
       if (saved === "dark") return true;
       if (saved === "light") return false;
-      return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+      return window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ?? false;
     } catch {
       return false;
     }
