@@ -90,6 +90,8 @@ export interface MultimodalPredictionResponse {
   missing_modalities: string[];
   fusion_strategy: string;
   modality_weights: Record<string, number>;
+  shapley_values?: Record<string, number>;
+  shapley_shares?: Record<string, number>;
   cross_modal_attention: number[][];
   uncertainty_entropy: number;
   confidence_tier: string;
