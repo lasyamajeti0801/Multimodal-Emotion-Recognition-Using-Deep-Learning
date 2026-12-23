@@ -6,12 +6,13 @@ A full-stack, research-oriented **Multimodal Emotion Recognition (MER)** framewo
 
 ## Key Features & Research Contributions
 
-1. **Facial Emotion Recognition (`ml/facial/`):** OpenCV Haar face detection & CLAHE alignment, PyTorch `FacialSEResNet` (Squeeze-and-Excitation CNN), TensorFlow/Keras CNN comparison baseline, and live **Grad-CAM** spatial saliency overlays.
-2. **Speech Emotion Recognition (`ml/speech/`):** Librosa 115-channel acoustic pipeline (40 MFCCs, 64 Log-Mel bands, YIN pitch $F_0$, RMS energy, ZCR, spectral centroid/bandwidth/rolloff, 4-band contrast), `SpeechCNNBiLSTM` with temporal self-attention, and gradient feature-group attribution.
-3. **Text Emotion Recognition (`ml/text/`):** NLP normalization & contraction expansion, `TextBiGRUAttention` + Hugging Face Transformer encoder wrapper (`j-hartmann/emotion-english-distilroberta-base`), and token-level attention saliency.
-4. **Attention-Based Multimodal Fusion (`ml/fusion/`):** Compares **Gated Cross-Modal Attention Fusion**, **Feature-Level Concatenation**, and **Decision-Level Entropy-Weighted Fusion** trained with stochastic **Modality-Dropout** across all 7 non-empty subsets (`V, A, T, V+A, V+T, A+T, V+A+T`) and calibrated via post-hoc **Temperature Scaling**.
-5. **Leakage-Free Dataset Engineering (`datasets/`):** Registry, loaders, validators, class weights, and speaker/dialogue-grouped splitters for **FER-2013**, **RAVDESS**, **CREMA-D**, **MELD**, and **GoEmotions** mapped to the 7 canonical Ekman emotions (`angry`, `disgust`, `fear`, `happy`, `neutral`, `sad`, `surprise`).
-6. **Interactive AI Research Dashboard (`frontend/` + `backend/`):** React, TypeScript, Vite, Tailwind CSS, Recharts, and Lucide React UI backed by FastAPI REST + `/api/v1/ws/realtime` WebSocket, SQLAlchemy 2.0, Alembic, and PostgreSQL/SQLite persistence.
+1. **Facial Emotion Recognition (`ml/facial/`):** OpenCV Haar face detection & CLAHE alignment, interpretable action-region geometry descriptors ([`landmarks.py`](ml/facial/landmarks.py)), PyTorch `FacialSEResNet` (Squeeze-and-Excitation CNN), TensorFlow/Keras CNN comparison baseline, and live **Grad-CAM** spatial saliency overlays.
+2. **Speech Emotion Recognition (`ml/speech/`):** Librosa 115-channel acoustic pipeline (40 MFCCs, 64 Log-Mel bands, YIN pitch $F_0$, RMS energy, ZCR, spectral centroid/bandwidth/rolloff, 4-band contrast), `SpeechCNNBiLSTM` with temporal self-attention, channel ablation helper ([`speech_feature_ablation.py`](experiments/speech_feature_ablation.py)), and gradient feature-group attribution.
+3. **Text Emotion Recognition (`ml/text/`):** NLP normalization & contraction expansion, `TextBiGRUAttention` + Hugging Face Transformer encoder wrapper (`j-hartmann/emotion-english-distilroberta-base`), attention saliency, and leave-one-out token occlusion XAI ([`occlusion_xai.py`](ml/text/occlusion_xai.py)).
+4. **Attention-Based Multimodal Fusion (`ml/fusion/`):** Compares **Gated Cross-Modal Attention Fusion**, **Feature-Level Concatenation**, and **Decision-Level Entropy-Weighted Fusion** trained with stochastic **Modality-Dropout** across all 7 non-empty subsets (`V, A, T, V+A, V+T, A+T, V+A+T`), calibrated via post-hoc **Temperature Scaling**, and explained via exact 3-modality **Shapley Values** ([`shapley_xai.py`](ml/fusion/shapley_xai.py)).
+5. **Statistical Analysis & Publication Figures (`research/`):** Paired bootstrap 95% confidence intervals, exact two-sided McNemar significance testing ([`statistical_tests.py`](research/statistical_tests.py)), and matplotlib figures ([`research/figures/`](research/figures/)).
+6. **Leakage-Free Dataset Engineering (`datasets/`):** Registry, loaders, validators, class weights, and speaker/dialogue-grouped splitters for **FER-2013**, **RAVDESS**, **CREMA-D**, **MELD**, and **GoEmotions** mapped to the 7 canonical Ekman emotions (`angry`, `disgust`, `fear`, `happy`, `neutral`, `sad`, `surprise`).
+7. **Interactive AI Research Dashboard (`frontend/` + `backend/`):** React, TypeScript, Vite, Tailwind CSS, Recharts, and Lucide React UI backed by FastAPI REST + `/api/v1/ws/realtime` WebSocket, SQLAlchemy 2.0, Alembic, and PostgreSQL/SQLite persistence.
 
 ---
 
@@ -87,8 +88,11 @@ cd frontend && npm run build && npm test -- --run
 
 ## Documentation Index
 
+- [Contributing Guidelines](CONTRIBUTING.md)
 - [Repository Audit, Architecture Proposal & 100-Commit / 100-PR Roadmap](docs/planning/REPOSITORY_AUDIT_AND_ROADMAP.md)
 - [System Architecture & API/DB Specifications](docs/architecture/SYSTEM_ARCHITECTURE.md)
+- [REST & WebSocket API Reference](docs/api/API_REFERENCE.md)
+- [Model Training & Reproducibility Guide](docs/guides/MODEL_TRAINING_GUIDE.md)
 - [Installation, Model Training & Deployment Guide](docs/guides/INSTALLATION_TRAINING_DEPLOYMENT.md)
 - [Literature Review, Existing vs. Proposed System & Methodology](docs/research/LITERATURE_REVIEW_AND_METHODOLOGY.md)
 - [IEEE-Style Research Paper Draft](docs/research/RESEARCH_PAPER_DRAFT.md)
