@@ -6,6 +6,7 @@ from ml.fusion.models import (
     GatedAttentionFusionNet,
 )
 from ml.fusion.predictor import MultimodalFusionPredictor, MultimodalPrediction
+from ml.fusion.shapley_xai import compute_exact_modality_shapley, normalize_shapley_shares
 
 __all__ = [
     "DecisionLevelFusion",
@@ -13,4 +14,6 @@ __all__ = [
     "GatedAttentionFusionNet",
     "MultimodalFusionPredictor",
     "MultimodalPrediction",
+    "compute_exact_modality_shapley",
+    "normalize_shapley_shares",
 ]
