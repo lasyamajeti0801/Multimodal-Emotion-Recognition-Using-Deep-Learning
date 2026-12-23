@@ -67,7 +67,16 @@ const NAV_ITEMS = [
 
 export function App() {
   const [activeTab, setActiveTab] = useState<string>("overview");
-  const [darkMode, setDarkMode] = useState<boolean>(false);
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    try {
+      const saved = window.localStorage.getItem("mer_theme");
+      if (saved === "dark") return true;
+      if (saved === "light") return false;
+      return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+    } catch {
+      return false;
+    }
+  });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [health, setHealth] = useState<HealthStatus | null>(null);
@@ -79,6 +88,11 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
+    try {
+      window.localStorage.setItem("mer_theme", darkMode ? "dark" : "light");
+    } catch {
+      // ignore storage restrictions
+    }
   }, [darkMode]);
 
   const refreshGlobalData = async () => {
